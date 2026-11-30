@@ -1,31 +1,25 @@
 
 class Departement {
-    code: string;
-    nom: string;
-
-    constructor(code: string, nom: string) {
-        this.code = code;
-        this.nom = nom;
-    }
+    code!: string;
+    nom!: string;
 }
 
 class Ville {
-    nom: string;
-    population: number;
-    departement: Departement;
-
-    constructor(nom: string, population: number, departement: Departement) {
-        this.nom = nom;
-        this.population = population;
-        this.departement = departement;
-    }
+    nom!: string;
+    population!: number;
+    departement!: Departement;
 }
 
 // Création du département de l'Hérault
-const herault = new Departement("34", "Hérault");
+const herault = new Departement();
+herault.code = "34";
+herault.nom = "Hérault";
 
 // Création de la ville de Montpellier
-const montpellier = new Ville("Montpellier", 300000, herault);
+const montpellier = new Ville();
+montpellier.nom = "Montpellier";
+montpellier.population = 307101;
+montpellier.departement = herault;
 
 // Affichage de la ville
 console.log(montpellier);
